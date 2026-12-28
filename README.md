@@ -6,7 +6,7 @@
 
 **I’d keep the forecast unchanged.** October was the only month this team came in under budget, and a reversal of September’s estimated expense explains why. The team exceeded its annual travel budget by **&#36;1.48 million**, even as US operating expenses finished **&#36;5.77 million below plan**.
 
-[Offline dashboard](budget-vs-actual/OPEX_Dashboard.html) · [US expense report](budget-vs-actual/examples/us-2025.csv) · [SQL analysis](budget-vs-actual/sql/03_checks.sql) · [Run the project](budget-vs-actual/README.md)
+[Dashboard screenshots](#dashboard-screenshots) · [Offline dashboard](budget-vs-actual/OPEX_Dashboard.html) · [US expense report](budget-vs-actual/examples/us-2025.csv) · [SQL analysis](budget-vs-actual/sql/03_checks.sql) · [Run the project](budget-vs-actual/README.md)
 
 ## Which expenses went over budget?
 
@@ -53,6 +53,28 @@ Match the accrual to the final invoice before counting any savings. Then compare
 - **SQLite** · I [aggregated budgets and actuals separately](budget-vs-actual/sql/02_monthly_opex.sql) by company, fiscal year, month, cost center, account and currency. This prevents a monthly budget from being counted once for every transaction.
 - **Python** · I [checked each account total](budget-vs-actual/dynamic_report.py) against the original budget and journal before exporting the CSV. All 4,320 monthly comparisons had both a budget and an actual amount.
 - **Scope** · The source contains 159,934 journal lines covering Germany, the US and India from FY2022 to FY2025. I kept currencies separate. The analysis above uses the six US operating expense accounts and original budget version 1.
+
+## Dashboard screenshots
+
+These three views cover **all US Production cost centers**. The teal bars show monthly expenses, and the dashed line shows the budget. Select any screenshot to open the image on its own.
+
+### FY2023 · Was the Facilities & Rent overrun a one-time spike?
+
+Spending exceeded budget in **10 of 12 months**. April had the largest gap at &#36;334,575, and the team finished the year **&#36;1.29 million over budget (11.77%)**.
+
+[![FY2023 Facilities & Rent dashboard showing monthly spending above budget in every month except February and June.](budget-vs-actual/assets/us-production-facilities-2023.webp)](budget-vs-actual/assets/us-production-facilities-2023.webp)
+
+### FY2024 · Did Facilities & Rent spending fall?
+
+Spending rose **11.8%** from FY2023, but the budget grew **28.5%**. That explains how the team finished **&#36;383,304 under budget (2.71%)** while spending more than the year before.
+
+[![FY2024 Facilities & Rent dashboard showing 13.74 million dollars in expenses against a 14.13 million dollar budget, with six months over budget.](budget-vs-actual/assets/us-production-facilities-2024.webp)](budget-vs-actual/assets/us-production-facilities-2024.webp)
+
+### FY2024 · Which month contributed most to the Utilities overrun?
+
+Utilities finished **&#36;649,662 over budget (7.57%)**. February alone accounted for **50.6%** of the annual overrun, making it the first month I’d investigate.
+
+[![FY2024 Utilities dashboard showing spending above budget from January through October, with the largest gap in February at 328,948 dollars.](budget-vs-actual/assets/us-production-utilities-2024.webp)](budget-vs-actual/assets/us-production-utilities-2024.webp)
 
 ## Explore the analysis
 
