@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="436" viewBox="0 0 1000 436" role="img" aria-labelledby="title desc">
+<title id="title">US R&amp;D cost center 8, FY2025 travel and entertainment variance</title>
+<desc id="desc">The only month under budget was October. A reversal reduced its variance from $173,707.89 over budget to $55,765.92 under budget. Monthly variances in dollars, January to December: 132066.84, 23058.93, 289928.63, 135823.29, 206011.34, 232332.58, 85959.06, 57185.59, 121401.58, -55765.92, 190009.71, 65994.88.</desc>
+<rect width="1000" height="436" rx="14" fill="#f7fafb"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="39" font-size="15" font-weight="700" fill="#006e60" text-anchor="start" letter-spacing="1.25">US R&amp;D   /   COST CENTER 8   /   FY2025</text>
+<text x="32" y="78" font-size="31" font-weight="700" fill="#162c36" text-anchor="start" >Travel exceeded budget in 11 of 12 months</text>
+<text x="32" y="107" font-size="18" font-weight="400" fill="#48606c" text-anchor="start" >Travel &amp; Entertainment  ·  Monthly expense minus budget  ·  USD in thousands</text>
+<line x1="79" y1="330.0" x2="970" y2="330.0" stroke="#77909c" stroke-width="1.6" />
+<text x="65" y="335.0" font-size="16" font-weight="400" fill="#48606c" text-anchor="end" >0</text>
+<line x1="79" y1="271.0" x2="970" y2="271.0" stroke="#c9d7dc" stroke-width="1" />
+<text x="65" y="276.0" font-size="16" font-weight="400" fill="#48606c" text-anchor="end" >100</text>
+<line x1="79" y1="212.0" x2="970" y2="212.0" stroke="#c9d7dc" stroke-width="1" />
+<text x="65" y="217.0" font-size="16" font-weight="400" fill="#48606c" text-anchor="end" >200</text>
+<line x1="79" y1="153.0" x2="970" y2="153.0" stroke="#c9d7dc" stroke-width="1" />
+<text x="65" y="158.0" font-size="16" font-weight="400" fill="#48606c" text-anchor="end" >300</text>
+<rect x="97" y="252.08" width="40" height="77.92" fill="#ce5e38"/>
+<text x="117" y="242.08" font-size="17" font-weight="700" fill="#162c36" text-anchor="middle" >+132</text>
+<text x="117" y="414" font-size="18" font-weight="400" fill="#162c36" text-anchor="middle" >Jan</text>
+<rect x="171" y="316.4" width="40" height="13.60" fill="#ce5e38"/>
+<text x="191" y="306.4" font-size="17" font-weight="700" fill="#162c36" text-anchor="middle" >+23</text>
+<text x="191" y="414" font-size="18" font-weight="400" fill="#162c36" text-anchor="middle" >Feb</text>
+<rect x="245" y="158.94" width="40" height="171.06" fill="#ce5e38"/>
+<text x="265" y="148.94" font-size="17" font-weight="700" fill="#162c36" text-anchor="middle" >+290</text>
+<text x="265" y="414" font-size="18" font-weight="400" fill="#162c36" text-anchor="middle" >Mar</text>
+<rect x="319" y="249.86" width="40" height="80.14" fill="#ce5e38"/>
+<text x="339" y="239.86" font-size="17" font-weight="700" fill="#162c36" text-anchor="middle" >+136</text>
+<text x="339" y="414" font-size="18" font-weight="400" fill="#162c36" text-anchor="middle" >Apr</text>
+<rect x="393" y="208.45" width="40" height="121.55" fill="#ce5e38"/>
+<text x="413" y="198.45" font-size="17" font-weight="700" fill="#162c36" text-anchor="middle" >+206</text>
+<text x="413" y="414" font-size="18" font-weight="400" fill="#162c36" text-anchor="middle" >May</text>
+<rect x="467" y="192.92" width="40" height="137.08" fill="#ce5e38"/>
+<text x="487" y="182.92" font-size="17" font-weight="700" fill="#162c36" text-anchor="middle" >+232</text>
+<text x="487" y="414" font-size="18" font-weight="400" fill="#162c36" text-anchor="middle" >Jun</text>
+<rect x="541" y="279.28" width="40" height="50.72" fill="#ce5e38"/>
+<text x="561" y="269.28" font-size="17" font-weight="700" fill="#162c36" text-anchor="middle" >+86</text>
+<text x="561" y="414" font-size="18" font-weight="400" fill="#162c36" text-anchor="middle" >Jul</text>
+<rect x="615" y="296.26" width="40" height="33.74" fill="#ce5e38"/>
+<text x="635" y="286.26" font-size="17" font-weight="700" fill="#162c36" text-anchor="middle" >+57</text>
+<text x="635" y="414" font-size="18" font-weight="400" fill="#162c36" text-anchor="middle" >Aug</text>
+<rect x="689" y="258.37" width="40" height="71.63" fill="#ce5e38"/>
+<text x="709" y="248.37" font-size="17" font-weight="700" fill="#162c36" text-anchor="middle" >+121</text>
+<text x="709" y="414" font-size="18" font-weight="400" fill="#162c36" text-anchor="middle" >Sep</text>
+<rect x="763" y="330" width="40" height="32.90" fill="#006e60"/>
+<text x="783" y="383.9" font-size="17" font-weight="700" fill="#006e60" text-anchor="middle" >−56</text>
+<text x="783" y="414" font-size="18" font-weight="700" fill="#006e60" text-anchor="middle" >Oct</text>
+<line x1="783" y1="227.51" x2="783" y2="326" stroke="#006e60" stroke-width="1.7" stroke-dasharray="5 5"/>
+<line x1="749" y1="199.51" x2="779" y2="223.51" stroke="#006e60" stroke-width="1.5" />
+<circle cx="783" cy="227.51" r="5" stroke="#006e60" stroke-width="2.5" fill="#fff"/>
+<text x="742" y="204.51" font-size="16" font-weight="700" fill="#006e60" text-anchor="end" >+174 before reversal</text>
+<rect x="837" y="217.89" width="40" height="112.11" fill="#ce5e38"/>
+<text x="857" y="207.89" font-size="17" font-weight="700" fill="#162c36" text-anchor="middle" >+190</text>
+<text x="857" y="414" font-size="18" font-weight="400" fill="#162c36" text-anchor="middle" >Nov</text>
+<rect x="911" y="291.06" width="40" height="38.94" fill="#ce5e38"/>
+<text x="931" y="281.06" font-size="17" font-weight="700" fill="#162c36" text-anchor="middle" >+66</text>
+<text x="931" y="414" font-size="18" font-weight="400" fill="#162c36" text-anchor="middle" >Dec</text>
+</g>
+</svg>

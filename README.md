@@ -1,29 +1,61 @@
 # Finance Engineering
 
-I build tools that help finance teams check the numbers behind a report. This collection starts with a question from a monthly operating expense review.
+**Project 01 · Budget vs. actual analysis** | US operations · FY2025 · Synthetic SAP data
 
-## Budget vs actual · Atlas
+> **Should Finance lower the travel forecast for R&D cost center 8 based on October’s results?**
 
-**Did the R&D team really cut travel spending in October?** In the US company’s FY2025 ledger, cost center 8 came in **$55,765.92 under budget**. A closer look revealed a reversal of a September accrual. That one entry changed the sign of the variance.
+**I’d keep the forecast unchanged.** October was the only month this team came in under budget, and a reversal of September’s estimated expense explains why. The team exceeded its annual travel budget by **&#36;1.48 million**, even as US operating expenses finished **&#36;5.77 million below plan**.
 
-[**Dashboard file**](budget-vs-actual/OPEX_Dashboard.html) · [US report](budget-vs-actual/examples/us-2025.csv) · [India report](budget-vs-actual/examples/india-2024.csv) · [Reproduce the analysis](budget-vs-actual/README.md)
+[Offline dashboard](budget-vs-actual/OPEX_Dashboard.html) · [US expense report](budget-vs-actual/examples/us-2025.csv) · [SQL analysis](budget-vs-actual/sql/03_checks.sql) · [Run the project](budget-vs-actual/README.md)
 
-To try it, download the HTML file using **Download raw file**, open it in a browser and select **Explore R&D travel**. The dashboard works offline with synthetic data.
+## Which expenses went over budget?
 
-| US R&D travel, cost center 8 | October 2025 |
-|---|---:|
-| Budget | $742,479.44 |
-| Expense before reversals | $916,187.33 |
-| Reversal linked to September document 0000104798 | −$229,473.81 |
-| Net expense | $686,713.52 |
-| **Actual minus budget** | **−$55,765.92** |
+Only **Travel & Entertainment** exceeded its budget. Professional Services came in furthest below plan in dollars, and Utilities had the largest percentage gap.
 
-The team exceeded its travel budget in 11 of 12 months. October alone does not establish a change in spending behavior. The next step for an analyst would be to match the accrual to a vendor invoice before reporting savings.
+| US operating expenses | Budget (USD) | Actual (USD) | Variance (USD) | Variance % |
+|:---|---:|---:|---:|---:|
+| **Travel & Entertainment** | 22,891,242.11 | 23,169,842.55 | **+278,600.44** | **+1.22%** |
+| Marketing | 27,993,353.40 | 27,752,615.87 | −240,737.53 | −0.86% |
+| IT & Software | 27,902,423.52 | 26,797,746.42 | −1,104,677.10 | −3.96% |
+| Facilities & Rent | 32,665,257.99 | 31,363,208.17 | −1,302,049.82 | −3.99% |
+| Utilities | 10,151,411.99 | 8,796,726.30 | −1,354,685.69 | −13.34% |
+| Professional Services | 24,329,153.89 | 22,283,813.51 | −2,045,340.38 | −8.41% |
+| **Total** | **145,932,842.90** | **140,163,952.82** | **−5,768,890.08** | **−3.95%** |
 
-### How the report works
+*Variance = actual − budget. Positive values mean overspending. Variance % = variance ÷ budget × 100.*
 
-The [SQLite view](budget-vs-actual/sql/02_monthly_opex.sql) aggregates journal entries and budgets separately before joining them. The [Python report](budget-vs-actual/dynamic_report.py) checks each account against both sources before writing a CSV. The [dashboard builder](budget-vs-actual/build_dashboard.py) reconciles the full set of 4,320 monthly records and generates a self-contained HTML file.
+## Which teams drove the travel variance?
 
-**Coverage** · 159,934 journal lines · 3 companies · 6 operating expense accounts · FY2022–2025
+R&D exceeded its travel budget by **&#36;1,151,827.37**. Sales spent **&#36;873,226.93** less than planned, bringing the company’s net travel overrun down to **&#36;278,600.44**.
 
-**Data credit** · Ajay Kumar and Utkarsh Khaire, [A Synthetic SAP-Structured FP&A Dataset with Plan Versions](https://doi.org/10.5281/zenodo.21888240), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The examples and dashboard contain filtered, aggregated and relabeled data with calculated variances.
+Within R&D, **cost center 8** had the largest overrun. Its travel expenses totaled &#36;8.80 million against a &#36;7.31 million budget, **20.29% over plan**.
+
+![Monthly travel variance for US R&D cost center 8. March had the largest overrun at &#36;290,000. An accrual reversal moved October from &#36;174,000 over budget to &#36;56,000 under budget.](budget-vs-actual/assets/us-rd-travel-2025.svg)
+
+## Did October signal a lasting drop in travel costs?
+
+I matched the [October 2 reversal](budget-vs-actual/sql/03_checks.sql#L25-L31) to a September 29 accrual (document `0000104798`). The accrual recorded **&#36;229,473.81** in estimated travel costs. Before the reversal, October’s expenses totaled &#36;916,187.33, or **&#36;173,707.89 over budget**.
+
+| R&D cost center 8 | Budget (USD) | Net expense (USD) | Variance (USD) |
+|:---|---:|---:|---:|
+| September | 742,043.17 | 863,444.75 | +121,401.58 |
+| October | 742,479.44 | 686,713.52 | −55,765.92 |
+| **Both months** | **1,484,522.61** | **1,550,158.27** | **+65,635.66** |
+
+Across both months, the accrual and reversal cancel out. Expenses were still **4.42% over budget**. November and December also exceeded budget.
+
+### What I’d recommend
+
+Match the accrual to the final invoice before counting any savings. Then compare trip counts and average cost per trip with the R&D manager. The ledger alone cannot tell us whether the team traveled more often or paid more per trip.
+
+## How I checked the numbers
+
+- **SQLite** · I [aggregated budgets and actuals separately](budget-vs-actual/sql/02_monthly_opex.sql) by company, fiscal year, month, cost center, account and currency. This prevents a monthly budget from being counted once for every transaction.
+- **Python** · I [checked each account total](budget-vs-actual/dynamic_report.py) against the original budget and journal before exporting the CSV. All 4,320 monthly comparisons had both a budget and an actual amount.
+- **Scope** · The source contains 159,934 journal lines covering Germany, the US and India from FY2022 to FY2025. I kept currencies separate. The analysis above uses the six US operating expense accounts and original budget version 1.
+
+## Explore the analysis
+
+Download the [dashboard HTML file](budget-vs-actual/OPEX_Dashboard.html) using **Download raw file**, open it in a browser and select **Explore R&D travel**. It works offline. The [setup guide](budget-vs-actual/README.md) also shows how to generate a report for another company or year, such as [India FY2024](budget-vs-actual/examples/india-2024.csv).
+
+**Data source** · Ajay Kumar and Utkarsh Khaire, [A Synthetic SAP-Structured FP&A Dataset with Plan Versions](https://doi.org/10.5281/zenodo.21888240), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I filtered, relabeled and aggregated the synthetic data to calculate the variances shown in the reports, chart and dashboard.
